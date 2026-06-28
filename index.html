@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoDeploy — Automation Deployment Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── KPI STRIP ── -->
+  <div id="kpiStrip">
+    <div class="kpi-card">
+      <div class="kpi-icon">📊</div>
+      <div>
+        <div class="kpi-label">Total Rows Processed</div>
+        <div class="kpi-value" id="kpiRows">0</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🤖</div>
+      <div>
+        <div class="kpi-label">Active Robots Deployed</div>
+        <div class="kpi-value green" id="kpiRobots">0</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💰</div>
+      <div>
+        <div class="kpi-label">Global Cumulative Savings</div>
+        <div class="kpi-value yellow" id="kpiSavings">$0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOOLBAR ── -->
+  <div id="toolbar">
+    <h1>AUTO<span>DEPLOY</span></h1>
+    <button class="btn" id="pauseBtn">⏸ Pause</button>
+    <button class="btn" id="toggleFiltersBtn">🔽 Filters</button>
+    <button class="btn" id="toggleLayoutBtn">🪟 Layout</button>
+    <button class="btn" id="exportBtn">⬇ CSV</button>
+    <input type="text" id="filterInput" placeholder="🔍 Fuzzy search: e.g. Tata Fin Cloud…" />
+    <span id="streamStatus">⬤ LIVE — 0 rows</span>
+  </div>
+
+  <!-- ── FILTER BAR ── -->
+  <div id="filterBar">
+    <span class="filter-label">Filter:</span>
+    <select class="filter-select" id="filterAutomationType"><option value="">All Types</option></select>
+    <select class="filter-select" id="filterDepartment"><option value="">All Departments</option></select>
+    <select class="filter-select" id="filterIndustry"><option value="">All Industries</option></select>
+    <select class="filter-select" id="filterStatus"><option value="">All Statuses</option></select>
+    <button class="btn" id="clearFiltersBtn" style="font-size:11px;padding:3px 9px;">✕ Clear</button>
+  </div>
+
+  <!-- ── GRID WRAPPER ── -->
+  <div id="gridWrapper">
+
+    <!-- Pause banner -->
+    <div id="pauseBanner">
+      ⏸ STREAM PAUSED — Buffering live data
+      <span id="queueBadge">+0</span>
+    </div>
+
+    <!-- Grid header -->
+    <div id="gridHead">
+      <div class="th th-id"                     data-col="id">ID</div>
+      <div class="th th-project_name"            data-col="project_name">Project</div>
+      <div class="th th-company_id"              data-col="company_id">Company</div>
+      <div class="th th-project_status"          data-col="project_status">Status</div>
+      <div class="th th-automation_type"         data-col="automation_type">Auto Type</div>
+      <div class="th th-department"              data-col="department">Dept</div>
+      <div class="th th-industry"                data-col="industry">Industry</div>
+      <div class="th th-country"                 data-col="country">Country</div>
+      <div class="th th-implementation_partner"  data-col="implementation_partner">Partner</div>
+      <div class="th th-robots_deployed"         data-col="robots_deployed">Robots ▾</div>
+      <div class="th th-budget_usd"              data-col="budget_usd">Budget USD ▾</div>
+      <div class="th th-annual_savings_usd"      data-col="annual_savings_usd">Ann. Savings ▾</div>
+      <div class="th th-roi_percent"             data-col="roi_percent">ROI % ▾</div>
+      <div class="th th-employee_hours_saved"    data-col="employee_hours_saved">Hrs Saved ▾</div>
+    </div>
+
+    <!-- Virtualized scroll area -->
+    <div id="gridScroll">
+      <div id="gridInner">
+        <div id="gridRows"></div>
+      </div>
+      <div id="emptyState">
+        <span style="font-size:32px">📭</span>
+        <span>No rows match your filters</span>
+      </div>
+    </div>
+
+  </div><!-- /#gridWrapper -->
+
+  <!-- ── TOOLTIP ── -->
+  <div id="tooltip">⏸ Pause stream to inspect rows</div>
+
+  <!-- ── INSPECTOR PANEL ── -->
+  <div id="inspectorBackdrop">
+    <div id="inspectorPanel">
+      <div class="insp-header">
+        <div>
+          <div class="insp-title">Inspector — <span id="inspProjectName"></span></div>
+          <div class="insp-subtitle" id="inspSubtitle"></div>
+        </div>
+        <button class="close-btn" id="closeInspector">✕</button>
+      </div>
+      <div id="inspectorBody"></div>
+    </div>
+  </div>
+
+  <!-- ── VISIBILITY / LAYOUT PANEL ── -->
+  <div id="visPanel">
+    <h3>Layout Panels</h3>
+    <div class="vis-row"><input type="checkbox" id="vis-kpi"     checked /><label for="vis-kpi">KPI Strip</label></div>
+    <div class="vis-row"><input type="checkbox" id="vis-filters" checked /><label for="vis-filters">Filter Bar</label></div>
+    <div class="vis-row"><input type="checkbox" id="vis-grid"    checked /><label for="vis-grid">Data Grid</label></div>
+  </div>
+
+  <!-- ── SCRIPTS (order matters: config → state → filters → grid → stream → inspector → export → main) ── -->
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/stream.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
